@@ -1,0 +1,115 @@
+/* ─────────────────────────────────────────────────────────
+   ShaktiJobs Global Stylesheet
+   Design System: Warm Saffron × Teal × Cream
+   ───────────────────────────────────────────────────────── */
+
+:root {
+  /* Core palette */
+  --sf:     #E8930A;   /* saffron */
+  --sf-l:   #FEF0D5;   /* saffron light */
+  --sf-d:   #B87005;   /* saffron dark */
+  --tl:     #0B7575;   /* teal */
+  --tl-l:   #E0F2F2;   /* teal light */
+  --tl-d:   #085C5C;   /* teal dark */
+  --rs:     #C44B6C;   /* rose/pink */
+  --rs-l:   #FAEDF1;   /* rose light */
+  --rs-d:   #A03557;   /* rose dark */
+  --cr:     #FDF5E8;   /* cream bg */
+  --wh:     #FFFFFF;
+  --dk:     #1C1208;   /* near-black */
+  --gy:     #6B5E4E;   /* warm gray */
+  --br:     #E8DDD0;   /* border */
+  --br-l:   #F2EBE0;   /* light border */
+
+  /* Shadows */
+  --shadow-sm:  0 1px 4px rgba(28,18,8,.06);
+  --shadow-md:  0 4px 16px rgba(28,18,8,.08);
+  --shadow-lg:  0 8px 32px rgba(28,18,8,.10);
+
+  /* Radii */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-full: 100px;
+
+  /* Fonts */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  /* Transitions */
+  --t-fast: 0.15s ease;
+  --t-med:  0.22s ease;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cr);
+  font-family: var(--font-body);
+  color: var(--dk);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ── */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; }
+a { color: var(--tl); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: var(--font-body); cursor: pointer; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--br); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #c9b89e; }
+
+/* ── Utility ── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30%           { transform: translateY(-5px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+
+.animate-fadeup  { animation: fadeUp  0.35s ease forwards; }
+.animate-fadein  { animation: fadeIn  0.25s ease forwards; }
+
+/* ── Loading skeleton ── */
+.skeleton {
+  background: linear-gradient(90deg, var(--br-l) 25%, var(--br) 50%, var(--br-l) 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--r-sm);
+}
+
+/* ── Print ── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
